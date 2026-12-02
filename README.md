@@ -58,12 +58,12 @@
     .wheel-stage{width:320px;height:320px}
     .wheel-svg{width:300px;height:300px}
     .wheel-panel,.controls{width:100%}
-    .roulette-wrap{flex-direction:column;align-items:center}N`
+    .roulette-wrap{flex-direction:column;align-items:center}
   }
 </style>
 </head>
 <body>
-<div id="loginScreen" style="
+  <div id="loginScreen" style="
     position:fixed;
     top:0;
     left:0;
@@ -126,22 +126,38 @@ function checkPassword() {
 <div class="container">
 
   <!-- MAIN MENU -->
-  <div id="main" class="page show">
+<div id="main" class="page show">
     <h1>Casino Hub</h1>
     <p>Choose a game by clicking its image.</p>
 
-    <div class="menu-grid" role="navigation" aria-label="Game selectors">
-      <!-- Roulette card (uses fetched image 0) -->
-      <div class="game-card" onclick="goTo('roulette')" title="Roulette">
-        <img id="img-roulette" alt="Roulette wheel">
-      </div>
+    <br><br>
 
-      <!-- Poker card (uses fetched image 1) -->
-      <div class="game-card" onclick="goTo('poker')" title="Poker">
-        <img id="img-poker" alt="Poker table">
-      </div>
+    <div class="menu-grid" role="navigation" aria-label="Game selectors">
+
+        <!-- Roulette -->
+        <div class="game-card" onclick="goTo('roulette')" title="Roulette">
+            <img id="img-roulette" alt="Roulette wheel">
+        </div>
+
+        <br><br>
+
+        <!-- Poker -->
+        <div class="game-card" onclick="goTo('poker')" title="Poker">
+            <img id="img-poker" alt="Poker table">
+        </div>
+
+        <br><br>
+
+        <!-- Mining Empire -->
+        <!-- Mining Empire -->
+<div class="game-card" onclick="goTo('mining')" title="Mining Empire">
+    <img
+        src="https://cdn-icons-png.flaticon.com/512/3022/3022800.png"
+        alt="Mining Empire">
+</div>
+
     </div>
-  </div>
+</div>
 
   <!-- ROULETTE PAGE -->
   <div id="roulette" class="page" aria-live="polite">
@@ -210,14 +226,112 @@ function checkPassword() {
     <button onclick="goTo('main')" class="ghost">Return to Menu</button>
   </div>
 
+
+</div>
+ 
+<!-- MINING PAGE -->
+<div id="mining" class="page">
+
+<div id="difficultyMenu">
+
+<h2>Select Difficulty</h2>
+
+<button onclick="setDifficulty('easy')">
+Easy
+</button>
+
+<button onclick="setDifficulty('normal')">
+Normal
+</button>
+
+<button onclick="setDifficulty('hard')">
+Hard
+</button>
+
 </div>
 
-<script>
+<h1>⛏️ Mining Empire</h1>
+ 
+<h2>Money: $<span id="money">0</span></h2>
+ 
+<h2>Ore: <span id="ore">0</span></h2>
+
+<div class="stat-card">
+
+<h2>📈 Market Price</h2>
+
+<div id="marketPrice">
+1.00x
+</div>
+
+<div id="marketStatus">
+Stable
+</div>
+
+</div>
+ 
+<h2>Level: <span id="level">1</span></h2>
+ 
+<h3 id="pickaxeName">Wood Pickaxe</h3>
+ 
+<button onclick="mineOre()">⛏️ Mine Ore</button>
+function mineOre(){
+
+totalClicks++;
+ 
+<button onclick="sellOre()">💰 Sell Ore</button>
+ 
+<button onclick="upgradePickaxe()">⬆ Upgrade Pickaxe</button>
+ 
+<button onclick="buyAutoMiner()">🤖 Auto Miner</button>
+ 
+<br><br>
+ 
+<div>
+Auto Miners:
+<span id="autoMiners">0</span>
+</div>
+ 
+<div>
+Mining Power:
+<span id="power">1</span>
+</div>
+ 
+<div id="status">
+Start Mining!
+</div>
+<br>
+
+<div>
+Total Ore Mined:
+<span id="totalOre">0</span>
+</div>
+
+<div>
+Total Clicks:
+<span id="totalClicks">0</span>
+</div>
+ 
+<br><br>
+ 
+<button onclick="goTo('main')">
+Return to Menu
+</button>
+ 
+</div>
+</div>
+ 
+<script> 
 /* -------------------------
    Page navigationm
    ------------------------- */
 function goTo(pageId){
-  const pages = ['main','roulette','poker'];
+  const pages = [
+    "main",
+    "roulette",
+    "poker",
+    "mining"
+];
   pages.forEach(id=>{
     const el = document.getElementById(id);
     el.classList.remove('show');
@@ -556,5 +670,339 @@ function goTo(pageId){
 
 })();
 </script>
+<script>
+
+let money = 100;
+let ore = 0;
+let level = 1;
+
+let power = 0;
+
+let autoMiners = 0;
+
+let pickaxeLevel = 0;
+
+let marketMultiplier = 1.;
+let marketTrend = "Stable";
+let billMultiplier = 1;
+
+let totalOre = 0;
+let totalClicks = 0;
+
+const pickaxes = [
+"Wood Pickaxe",
+"Stone Pickaxe",
+"Copper Pickaxe",
+"Iron Pickaxe",
+"Steel Pickaxe",
+"Gold Pickaxe",
+"Diamond Pickaxe",
+"Emerald Pickaxe",
+"Netherite Pickaxe",
+"Titanium Pickaxe",
+"Mythic Pickaxe"
+];
+
+const pickaxeCosts = [
+25,
+100,
+300,
+750,
+1500,
+5000,
+15000,
+50000,
+150000,
+500000
+];
+
+function updateMiningUI(){
+
+document.getElementById("money").textContent =
+money.toLocaleString();
+
+document.getElementById("ore").textContent =
+ore.toLocaleString();
+
+document.getElementById("level").textContent =
+level;
+
+document.getElementById("autoMiners").textContent =
+autoMiners;
+
+document.getElementById("totalOre").textContent =
+totalOre;
+
+document.getElementById("totalClicks").textContent =
+totalClicks;
+
+document.getElementById("pickaxeName").textContent =
+pickaxes[pickaxeLevel];
+if(money < 0){
+
+document.getElementById("status")
+.textContent =
+"💀 BANKRUPT!";
+
+money = 0;
+
+power = 0;
+
+autoMiners = 0;
+}
+saveGame();
+
+}
+
+function setDifficulty(mode){
+
+if(mode === "easy"){
+
+money = 250;
+billMultiplier = 0.5;
+
+}
+
+if(mode === "normal"){
+
+money = 100;
+billMultiplier = 1;
+
+}
+
+if(mode === "hard"){
+
+money = 25;
+billMultiplier = 2;
+
+}
+
+updateMiningUI();
+
+document.getElementById("difficultyMenu")
+.style.display =
+"none";
+}
+
+
+function mineOre(){
+
+let gained = power;
+
+if(Math.random() < 0.10){
+
+gained *= 3;
+
+document.getElementById("status").textContent =
+"💥 CRITICAL HIT x3!";
+}
+else{
+
+document.getElementById("status").textContent =
+"+" + gained + " Ore";
+}
+
+ore += gained;
+totalOre += gained;
+
+let neededXP =
+Math.floor(500 * Math.pow(level,1.7));
+
+if(ore >= neededXP){
+
+level++;
+
+power++;
+
+document.getElementById("status").textContent =
+"LEVEL UP!";
+}
+
+updateMiningUI();
+}
+
+function sellOre(){
+
+money += Math.floor(
+ore * marketMultiplier
+);
+
+
+ore = 0;
+
+document.getElementById("status").textContent =
+"Sold Ore";
+
+updateMiningUI();
+}
+
+function upgradePickaxe(){
+
+if(pickaxeLevel >= pickaxeCosts.length){
+
+document.getElementById("status").textContent =
+"MAX PICKAXE";
+
+return;
+}
+
+let cost =
+pickaxeCosts[pickaxeLevel];
+
+if(money >= cost){
+
+money -= cost;
+
+pickaxeLevel++;
+
+power += 2;
+
+document.getElementById("status").textContent =
+"Pickaxe Upgraded!";
+}
+else{
+
+document.getElementById("status").textContent =
+"Need $" + cost;
+}
+
+updateMiningUI();
+}
+
+function buyAutoMiner(){
+
+let cost =
+Math.floor(100 * Math.pow(1.8, autoMiners));
+
+if(money >= cost){
+
+money -= cost;
+
+autoMiners++;
+
+document.getElementById("status").textContent =
+"Auto Miner Purchased";
+}
+else{
+
+document.getElementById("status").textContent =
+"Need $" + cost;
+}
+
+updateMiningUI();
+}
+
+setInterval(function(){
+
+ore += autoMiners;
+
+updateMiningUI();
+
+},1000);
+
+function saveGame(){
+
+localStorage.setItem("money",money);
+
+localStorage.setItem("ore",ore);
+
+localStorage.setItem("level",level);
+
+localStorage.setItem("power",power);
+
+localStorage.setItem("autoMiners",autoMiners);
+
+localStorage.setItem("pickaxeLevel",pickaxeLevel);
+localStorage.setItem("totalOre",totalOre);
+localStorage.setItem("totalClicks",totalClicks);
+
+}
+
+function loadGame(){
+
+money =
+parseInt(localStorage.getItem("money")) || 0;
+
+ore =
+parseInt(localStorage.getItem("ore")) || 0;
+
+level =
+parseInt(localStorage.getItem("level")) || 1;
+
+power =
+parseInt(localStorage.getItem("power")) || 1;
+
+autoMiners =
+parseInt(localStorage.getItem("autoMiners")) || 0;
+
+pickaxeLevel =
+parseInt(localStorage.getItem("pickaxeLevel")) || 0;
+
+totalOre =
+parseInt(localStorage.getItem("totalOre")) || 0;
+
+totalClicks =
+parseInt(localStorage.getItem("totalClicks")) || 0;
+updateMiningUI();
+
+}
+// MARKET + BILL SYSTEM
+
+setInterval(() => {
+
+    marketMultiplier =
+    parseFloat((0.5 + Math.random() * 2).toFixed(2));
+
+    if (marketMultiplier < 0.8){
+        marketTrend = "📉 Terrible Time To Sell";
+    }
+    else if (marketMultiplier < 1){
+        marketTrend = "⬇ Low";
+    }
+    else if (marketMultiplier < 1.5){
+        marketTrend = "➡ Stable";
+    }
+    else{
+        marketTrend = "📈 GREAT TIME TO SELL";
+    }
+
+    document.getElementById("marketPrice").textContent =
+    marketMultiplier + "x";
+
+    document.getElementById("marketStatus").textContent =
+    marketTrend;
+
+},15000);
+
+setInterval(() => {
+
+    let bill =
+    Math.floor(
+    (25 + level * 10)
+    * billMultiplier
+    );
+
+    money -= bill;
+
+    document.getElementById("status").textContent =
+    "💸 Bills Paid: $" + bill;
+
+    if(money < 0){
+
+        money = 0;
+
+        power = 0;
+
+        autoMiners = 0;
+
+        document.getElementById("status").textContent =
+        "💀 YOU WENT BANKRUPT!";
+    }
+
+    updateMiningUI();
+
+},60000);
+loadGame();
+
+</script>
 </body>
-</html>
