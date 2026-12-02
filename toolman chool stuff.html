@@ -63,6 +63,66 @@
 </style>
 </head>
 <body>
+  <div id="loginScreen" style="
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:#111;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:99999;
+    font-family:Arial,sans-serif;
+">
+    <h1>🔒 Casino Login</h1>
+    <p>Enter Password</p>
+
+    <input
+        type="password"
+        id="passwordInput"
+        placeholder="Password"
+        style="
+            padding:10px;
+            font-size:18px;
+            border-radius:8px;
+            border:none;
+            margin:10px;
+        "
+    >
+
+    <button
+        onclick="checkPassword()"
+        style="
+            padding:10px 20px;
+            font-size:18px;
+            cursor:pointer;
+            border:none;
+            border-radius:8px;
+            background:gold;
+        "
+    >
+        Enter
+    </button>
+
+    <p id="errorMessage" style="color:red;"></p>
+</div>
+
+<script>
+function checkPassword() {
+    const password = document.getElementById("passwordInput").value;
+
+    if (password === "Bill 876") {
+        document.getElementById("loginScreen").style.display = "none";
+    } else {
+        document.getElementById("errorMessage").textContent =
+            "Incorrect Password";
+    }
+}
+</script>
 <div class="container">
 
   <!-- MAIN MENU -->
